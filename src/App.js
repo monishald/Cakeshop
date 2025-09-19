@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Homepage from './Components/Homepage'
+import Cartpage from './Components/Cartpage'
+import Orderpage from './Components/Orderpage'
+import Loginpage from './Components/Loginpage'
+import Newproduct from './Components/newProduct'
+import Editpage from './Components/Editpage'
+import MainPage from './Components/MainPage'
+import Viewproduct from './Components/Viewproduct'
+import Productedit from './Components/Productedit'
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <Routes>
+      <Route path='/' element={<MainPage />} />
+      {/* <Route path="/homepage" element={<Homepage />} /> */}
+      <Route path='/cartpage' element={<Cartpage />} />
+      <Route path='/orderpage' element={<Orderpage />} />
+      <Route path='/loginpage' element={<Loginpage />} />
+      <Route path='/Newproduct' element={<Newproduct />} />
+      <Route path='/viewproduct' element={<Viewproduct/>}/>
+      <Route path='/editpage' element={<Editpage />} />
+      <Route path='/productedit/:id' element={<Productedit />} />
+    </Routes>
+  )
 }
-
-export default App;
